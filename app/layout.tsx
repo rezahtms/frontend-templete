@@ -1,3 +1,4 @@
+import { QueryProvider } from "@/lib/apis/query/providers";
 import type { Metadata } from "next";
 import { iranYekan } from "./font";
 import "./globals.css";
@@ -14,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" className={`h-full antialiased`}>
       <body className={`min-h-full flex flex-col ${iranYekan.className}`}>
-        {children}
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   );

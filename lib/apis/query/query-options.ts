@@ -1,5 +1,18 @@
-export const queryOptions = {
-  staleTime: 1000 * 60,
+import type { DefaultOptions } from "@tanstack/react-query";
 
-  gcTime: 1000 * 60 * 5,
-} as const;
+export const defaultQueryOptions: DefaultOptions = {
+  queries: {
+    staleTime: 60 * 1000,
+    gcTime: 5 * 60 * 1000,
+
+    retry: 1,
+
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: true,
+    refetchOnMount: false,
+  },
+
+  mutations: {
+    retry: 0,
+  },
+};
