@@ -17,6 +17,7 @@ const shouldAnalyzeRuntime = (runtime: string | undefined) => {
 
 const nextConfig: NextConfig = {
   ...baseConfig,
+  turbopack: {},
   webpack(config, options) {
     if (!isAnalyzeEnabled) {
       return config;
