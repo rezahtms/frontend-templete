@@ -1,1 +1,9 @@
-pnpm exec lint-staged
+#!/usr/bin/env sh
+set -e
+
+echo "Running pre-commit checks..."
+
+if ! pnpm validate:pre-commit; then
+  echo "Pre-commit checks failed. Commit aborted."
+  exit 1
+fi

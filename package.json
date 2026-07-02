@@ -11,6 +11,8 @@
     "type-check": "tsc --noEmit",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
+    "validate:pre-commit": "pnpm format && git add -A && pnpm lint && pnpm type-check",
+    "validate:pre-push": "pnpm build",
     "prepare": "husky",
     "api:generate": "orval --config ./orval.config.ts",
     "api:watch": "orval --config ./orval.config.ts --watch"

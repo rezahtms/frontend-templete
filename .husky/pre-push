@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -e
+
+echo "Running production build before push..."
+
+if ! pnpm validate:pre-push; then
+  echo "Production build failed. Push aborted."
+  exit 1
+fi
